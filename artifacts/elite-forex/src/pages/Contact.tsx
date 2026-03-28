@@ -16,10 +16,23 @@ export default function Contact() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+
+    const text = `Hello Elite Forex Institution! 👋
+
+*Name:* ${formData.name}
+*Phone:* ${formData.phone}
+*Email:* ${formData.email || "Not provided"}
+
+*Message:*
+${formData.message}`;
+
+    const waUrl = `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(text)}`;
+
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
-    }, 1500);
+      window.open(waUrl, "_blank");
+    }, 800);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -166,15 +179,17 @@ export default function Contact() {
                   className="p-10 text-center rounded-2xl bg-green-500/10 border border-green-500/30"
                 >
                   <div className="text-5xl mb-4">✅</div>
-                  <h3 className="text-xl font-bold text-white mb-2">Message Sent!</h3>
-                  <p className="text-gray-400 mb-6">
-                    Thank you for reaching out. We'll get back to you within 24 hours.
+                  <h3 className="text-xl font-bold text-white mb-2">WhatsApp Opened!</h3>
+                  <p className="text-gray-400 mb-3">
+                    Your message has been prepared and WhatsApp has opened with all your details pre-filled.
                   </p>
-                  <p className="text-sm text-gray-500">
-                    For faster response, contact us on{" "}
-                    <a href={`https://wa.me/${brand.whatsapp}`} target="_blank" rel="noopener noreferrer"
-                      className="text-green-400 hover:underline">WhatsApp</a>.
+                  <p className="text-gray-400 mb-6 text-sm">
+                    Just hit <strong className="text-green-400">Send</strong> in WhatsApp to deliver your message directly to us.
                   </p>
+                  <a href={`https://wa.me/${brand.whatsapp}`} target="_blank" rel="noopener noreferrer"
+                    className="inline-block bg-green-600 hover:bg-green-500 text-white font-semibold px-6 py-2.5 rounded-full transition-all text-sm">
+                    Open WhatsApp Again →
+                  </a>
                 </motion.div>
               ) : (
                 <motion.form variants={fadeUp} onSubmit={handleSubmit}
