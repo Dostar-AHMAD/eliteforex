@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Elite Forex Institution"
+version = "1.0.0"
+id = "artifacts/elite-forex"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24377
+
+[services.development]
+run = "pnpm --filter @workspace/elite-forex run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/elite-forex", "run", "build" ]
+publicDir = "artifacts/elite-forex/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24377"
+BASE_PATH = "/"

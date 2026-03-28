@@ -1,0 +1,208 @@
+Build a complete modern professional frontend-only website for a forex education and trading mentorship brand.
+
+Brand name: Elite Forex Institution
+Reference style inspiration: ZM Trading Academy
+Domain: eliteforexinstitute.online
+Owner name: Muhammad Asad
+Title under name: Trading Mentor & Market Analyst
+Tagline: Master the markets with precision
+
+Tech stack:
+- React + Vite
+- Tailwind CSS
+- React Router
+- Framer Motion for smooth animations
+- Fully responsive for mobile, tablet, and desktop
+- Clean reusable component structure
+- Production-style folder structure
+- All source code files should be downloadable and easy to customize
+
+Design requirements:
+- Premium, modern, trustworthy, finance-themed design
+- Dark theme with black, deep navy, gold, and white accents
+- Sticky navbar
+- Smooth scrolling
+- Animated sections
+- Elegant cards, gradients, glowing buttons, subtle charts/background patterns
+- Use my uploaded profile and branding images as placeholders/sections where appropriate
+- Add strong CTA sections throughout
+- Add floating WhatsApp button on all pages
+- All buttons should be functional with correct links or scroll behavior
+
+Pages and sections required:
+
+1. Home Page
+- Hero section with headline, subheadline, CTA buttons
+- Buttons:
+  - Join Now
+  - View Courses
+  - Contact on WhatsApp
+- Professional hero image/profile image area
+- Short trust statement
+- Key highlights section
+- Why choose us section
+- Course/package preview cards
+- Testimonials preview
+- FAQ preview
+- Footer
+
+2. About Page
+- Full about section for Elite Forex Institution
+- Mention over two years of hands-on forex market experience
+- Mission, vision, and values
+- Professional image section for Muhammad Asad
+- Location section:
+  1st Floor, Royal Business Tower, Link Road, Mughalpura, Lahore
+- Add trust and professionalism section with:
+  Integrity, Transparency, Excellence
+
+3. Services / What We Offer Page
+Create professional cards for:
+- Real Analysis
+- Fundamental Analysis
+- Complete Price Action
+- Supply & Demand
+- Smart Money Concept
+- Structure Based Trading
+- Trading Psychology
+- Proven Strategies
+- Real Account Trading
+- Flexible Timings
+- One to One Session
+- Money Back Guarantee
+
+4. Courses / Packages Page
+Create 3 pricing cards with modern premium styling.
+
+Package 1: Basic Group Session
+- Original price 40000 crossed out
+- Sale price 28000 highlighted
+- Basics of Trading
+- Fundamental Analysis
+- Technical Analysis
+- Real Account Trading
+- Risk Management
+- Trading Psychology
+- Trading Group Membership
+- Fixed timing: 2pm - 3pm OR 5pm - 6pm
+- Duration: 30 days
+- CTA button: Enroll Now
+
+Package 2: Elite Group Session
+- Original price 60000 crossed out
+- Sale price 40000 highlighted
+- Basics of Trading
+- Fundamental Analysis
+- Technical Analysis
+- Real Account Trading
+- Risk Management
+- Trading Psychology
+- Trading Group Membership
+- Flexible Timing: 12pm - 7pm
+- Duration: 40 days
+- Direct CEO Support
+- CTA button: Enroll Now
+
+Package 3: Elite One-to-One Session
+- Premium featured package
+- Basics of Trading
+- Fundamental Analysis
+- Technical Analysis
+- Real Account Trading
+- Risk Management
+- Trading Psychology
+- Trading Group Membership
+- One-to-One Session
+- Flexible Timing: 12pm - 8pm
+- Duration: 40 days
+- Money Back Guarantee
+- Direct CEO Support
+- CTA button: Book Consultation / Enroll Now
+
+5. Testimonials Page / Section
+- Create beautiful testimonial cards with placeholder client reviews
+- Make them editable in code
+- Include student success/trust style section
+
+6. FAQ Page / Section
+Add these FAQs with expandable accordion:
+- What is Elite Forex Institution?
+- Who can join Elite Forex Institution?
+- Do I need prior trading experience?
+- What services do you offer?
+- What is a funded trading account?
+- How can I get a funded account?
+- What markets can I trade?
+- What trading platforms do you support?
+- Is there any risk involved?
+- Do I need to invest my own money?
+- How do withdrawals work?
+- Do you provide training or mentorship?
+- Can I trade part-time?
+- What makes Elite Forex Institution different?
+- How can I get started?
+- Is customer support available?
+- Do you guarantee profits?
+
+7. Contact Page
+Include:
+- Email: eliteforexinstitution@gmail.com
+- Phone/WhatsApp: +92-334-4446154
+- YouTube: https://youtube.com/@eliteforexinstitute-d5v?si=V1mLHR7LILYHhAMj
+- Instagram: https://www.instagram.com/eliteforexinstitute?igsh=bWQwMzNpZXNqbGE1
+- LinkedIn: https://www.linkedin.com/in/elite-forex-institute-25854b3ba
+- Location: 1st Floor, Royal Business Tower, Link Road, Mughalpura, Lahore
+- Working note: We aim to respond to all inquiries within 24 hours
+
+Contact page features:
+- Contact form UI with fields: name, phone, email, message
+- WhatsApp direct contact button
+- Social media icon links
+- Embedded location placeholder/map section
+- CTA banner
+
+Functional buttons:
+- Navbar links should navigate correctly
+- Join Now buttons go to Courses/Contact section
+- WhatsApp button opens WhatsApp chat with phone number
+- Email buttons open mail client
+- Social buttons open correct external links
+- Contact form should be frontend UI only and show success alert/mock message after submit
+- Footer links should work correctly
+- Scroll-to-top button
+- Mobile menu should work
+
+Legal / Trust / Footer content:
+Create separate sections or pages for:
+- Risk Disclaimer
+- Educational Purpose Notice
+- Terms & Conditions
+- Privacy Policy
+- Clear statement that trading involves risk and profits are not guaranteed
+
+Use this disclaimer tone:
+Elite Forex Institution provides educational services only and does not offer financial, investment, or trading advice. Forex trading involves substantial risk, and past performance is not indicative of future results. We do not guarantee profits. Users are fully responsible for their trading decisions.
+
+Extra features:
+- Floating WhatsApp button
+- Back-to-top button
+- Professional loading animation
+- Smooth hover effects
+- SEO-friendly page titles and meta descriptions
+- Clean footer with quick links, contact info, and legal links
+- Reusable components for navbar, footer, hero, cards, FAQ, pricing, testimonials, contact form
+- Organize code cleanly in folders:
+  /src/components
+  /src/pages
+  /src/assets
+  /src/data
+  /src/layout
+
+Important:
+- Build it as a complete functional frontend website
+- Make all text editable from code files
+- Use placeholder images for sections where needed
+- Keep image areas ready so I can replace with my own profile and academy images
+- Write clean code and comments where useful
+- Make the website look like a premium trading mentorship brand, not a generic template
+- Ensure everything is responsive and visually polished
