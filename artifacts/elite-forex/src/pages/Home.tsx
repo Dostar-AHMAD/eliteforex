@@ -66,7 +66,7 @@ export default function Home() {
   return (
     <>
       <section className="relative isolate flex flex-col overflow-hidden bg-deep">
-        <Container className="flex flex-col justify-center pt-14 sm:pt-20 lg:min-h-[min(calc(100svh-72px),860px)] lg:py-14">
+        <Container className="flex flex-col justify-center pb-14 pt-4 lg:min-h-[min(calc(100svh-72px),860px)] lg:py-14">
           <div className="lg:max-w-[36rem]">
             <motion.div {...rise(0)} className="mb-6 flex flex-wrap gap-2">
               <Tag>In Lahore and online</Tag>
@@ -93,7 +93,7 @@ export default function Home() {
             </motion.dl>
           </div>
         </Container>
-        <HeroScene className="relative -z-20 h-[24rem] sm:h-[30rem] lg:absolute lg:inset-0 lg:h-auto" />
+        <HeroScene className="relative -z-20 order-first h-[22rem] sm:h-[29rem] lg:absolute lg:inset-0 lg:h-auto" />
         <div className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[62%] bg-gradient-to-r from-deep from-35% via-deep/80 via-65% to-transparent lg:block" />
       </section>
 
