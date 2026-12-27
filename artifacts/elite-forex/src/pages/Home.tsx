@@ -1,408 +1,234 @@
 import { motion } from "framer-motion";
-import { Link } from "wouter";
-import { brand, highlights, services, packages, testimonials, faqs } from "@/data/content";
+import { Brain, Check, Clock, Eye, GraduationCap, Layers, LineChart, MonitorPlay, ShieldCheck, UserRound, X } from "lucide-react";
+import { brand, faqs, highlights } from "@/data/content";
+import { Aurora, RotatingWords, Tilt, TopicTicker } from "@/components/site/motion";
+import HomeVideo from "@/components/site/HomeVideo";
+import HeroScene from "@/components/site/HeroScene";
+import LessonChart from "@/components/site/LessonChart";
+import Programs from "@/components/site/Programs";
+import ReviewMarquee from "@/components/site/ReviewMarquee";
+import {
+  Accent, Accordion, Button, ClosingCta, Container, CountUp, EASE, MaskedHeadline, Portrait, Reveal, SectionHeading, Tag, usePageTitle, whatsappUrl,
+} from "@/components/site/ui";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.8, delay, ease: EASE },
+});
 
-const stagger = {
-  show: { transition: { staggerChildren: 0.1 } },
-};
+const features = [
+  { icon: MonitorPlay, title: "Real account trading", text: "Watch live trades executed on real accounts, with the reasoning behind each one." },
+  { icon: LineChart, title: "Complete price action", text: "Read charts without indicators, using pure price movement." },
+  { icon: Layers, title: "Supply, demand and smart money", text: "Find the zones where institutions trade and learn to plan around them." },
+  { icon: Brain, title: "Trading psychology", text: "Build the mindset, discipline and emotional control that trading asks for." },
+  { icon: UserRound, title: "One-to-one sessions", text: "Personal coaching shaped around your goals and your pace." },
+];
+
+const reasons = [
+  { icon: MonitorPlay, title: "Live market trading", text: "Learn from authentic market experience, not theory alone." },
+  { icon: GraduationCap, title: "Structured curriculum", text: "A step-by-step path from the basics to Smart Money Concepts." },
+  { icon: UserRound, title: "Personal mentorship", text: "Direct access to your mentor for answers and feedback." },
+  { icon: Clock, title: "Flexible schedules", text: "Session times that fit around your work or studies." },
+  { icon: ShieldCheck, title: "Risk comes first", text: "Decide what you can afford to lose before every trade." },
+  { icon: Eye, title: "Honest teaching", text: "No profit guarantees. We tell you about the risks as well." },
+];
+
+const without = ["Copying setups from random videos", "Changing strategy after every loss", "Entering trades with no stop loss", "No one to review your mistakes"];
+const withUs = ["One curriculum, taught in order", "A trading plan you understand", "Risk decided before you enter", "A mentor who gives you feedback"];
+
+function PlanCard({ title, items, good }: { title: string; items: string[]; good?: boolean }) {
+  const Icon = good ? Check : X;
+  return (
+    <Reveal delay={good ? 0.1 : 0} className={`panel rounded-2xl p-5 sm:p-7 ${good ? "glow-panel" : ""}`}>
+      <h3 className="text-xl font-semibold">{title}</h3>
+      <ul className="mt-5 space-y-3">
+        {items.map((item, i) => (
+          <motion.li
+            key={item}
+            initial={{ opacity: 0, x: good ? 24 : -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 + i * 0.08, ease: EASE }}
+            className="flex items-center gap-3 rounded-lg border border-line bg-page px-4 py-3"
+          >
+            <Icon className={`size-5 shrink-0 ${good ? "text-accent-ink" : "text-soft"}`} aria-hidden="true" />
+            {item}
+          </motion.li>
+        ))}
+      </ul>
+    </Reveal>
+  );
+}
 
 export default function Home() {
+  usePageTitle();
   return (
-    <div className="overflow-x-hidden">
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center hero-pattern pt-20">
-        {/* Background decorations */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-blue-900/30 rounded-full blur-3xl" />
-          {/* Grid pattern */}
-          <div className="absolute inset-0 opacity-[0.03]"
-            style={{backgroundImage: 'linear-gradient(rgba(212,175,55,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.5) 1px, transparent 1px)', backgroundSize: '60px 60px'}} />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <motion.div
-              initial="hidden"
-              animate="show"
-              variants={stagger}
-              className="text-center lg:text-left"
-            >
-              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/30 rounded-full px-4 py-2 text-yellow-400 text-sm mb-6">
-                <span className="w-2 h-2 bg-yellow-400 rounded-full animate-pulse" />
-                Pakistan's Premier Forex Education Platform
-              </motion.div>
-
-              <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
-                <span className="text-white">Master the</span>
-                <br />
-                <span className="gold-text">Forex Markets</span>
-                <br />
-                <span className="text-white">with Precision</span>
-              </motion.h1>
-
-              <motion.p variants={fadeUp} className="text-gray-300 text-lg leading-relaxed mb-8 max-w-lg mx-auto lg:mx-0">
-                Join Pakistan's most trusted forex mentorship under <strong className="text-yellow-400">{brand.owner}</strong>, 
-                a certified Trading Mentor & Market Analyst with 2+ years of hands-on experience.
-              </motion.p>
-
-              <motion.div variants={fadeUp} className="flex flex-wrap gap-4 justify-center lg:justify-start mb-8">
-                <Link href="/courses"
-                  className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-8 py-3 rounded-full transition-all glow-btn">
-                  View Courses
-                </Link>
-                <a href={`https://wa.me/${brand.whatsapp}?text=Hi%2C%20I%27d%20like%20to%20join%20Elite%20Forex%20Institution`}
-                  target="_blank" rel="noopener noreferrer"
-                  className="border border-yellow-500/50 hover:border-yellow-400 text-yellow-400 hover:text-yellow-300 px-8 py-3 rounded-full font-semibold transition-all hover:bg-yellow-500/10">
-                  Contact on WhatsApp
-                </a>
-              </motion.div>
-
-              {/* Trust Badges */}
-              <motion.div variants={fadeUp} className="flex flex-wrap gap-4 justify-center lg:justify-start text-sm text-gray-400">
-                <span className="flex items-center gap-1">✅ Real Account Trading</span>
-                <span className="flex items-center gap-1">✅ Money Back Guarantee</span>
-                <span className="flex items-center gap-1">✅ 1-on-1 Mentorship</span>
-              </motion.div>
+    <>
+      <section className="relative isolate flex flex-col overflow-hidden bg-deep">
+        <Container className="flex flex-col justify-center pt-14 sm:pt-20 lg:min-h-[min(calc(100svh-72px),860px)] lg:py-14">
+          <div className="lg:max-w-[36rem]">
+            <motion.div {...rise(0)} className="mb-6 flex flex-wrap gap-2">
+              <Tag>In Lahore and online</Tag>
+              <Tag>Group and one-to-one</Tag>
             </motion.div>
-
-            {/* Right — Profile Image */}
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative flex justify-center lg:justify-end"
-            >
-              <div className="relative">
-                {/* Glow ring */}
-                <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/20 to-yellow-600/10 rounded-full blur-2xl scale-110" />
-                <div className="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
-                  <div className="w-full h-full rounded-full border-2 border-yellow-500/40 overflow-hidden shadow-2xl shadow-yellow-500/10">
-                    <img
-                      src="/profile.png"
-                      alt="Muhammad Asad - Trading Mentor"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                  {/* Badge */}
-                  <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-[#080d1a] border border-yellow-500/40 rounded-full px-6 py-2 text-center whitespace-nowrap shadow-xl">
-                    <div className="text-yellow-400 font-bold text-sm">{brand.owner}</div>
-                    <div className="text-gray-400 text-xs">{brand.title}</div>
-                  </div>
+            <MaskedHeadline
+              lines={["Master the", <RotatingWords key="words" words={["Forex Markets", "Gold Market", "Currency Pairs"]} />, "with Precision"]}
+              className="text-[clamp(2.6rem,5vw,4.4rem)] font-bold leading-[1.12]"
+            />
+            <motion.p {...rise(0.35)} className="mt-6 max-w-[46ch] text-lg leading-relaxed text-soft">
+              Learn forex the right way with {brand.owner}: structured lessons, real account practice and personal mentorship.
+            </motion.p>
+            <motion.div {...rise(0.45)} className="mt-8 flex flex-wrap gap-3">
+              <Button href="/courses" icon="arrow">Explore courses</Button>
+              <Button href={whatsappUrl("Hi, I'd like to join Elite Forex Institution")} variant="outline" icon="whatsapp">Chat on WhatsApp</Button>
+            </motion.div>
+            <motion.dl {...rise(0.55)} className="mt-10 grid grid-cols-3 gap-5 border-t border-line pt-7">
+              {highlights.slice(0, 3).map((h) => (
+                <div key={h.label} className="flex flex-col-reverse justify-end">
+                  <dt className="text-soft">{h.label}</dt>
+                  <dd className="display text-3xl font-bold"><CountUp value={h.number} /></dd>
                 </div>
-              </div>
-            </motion.div>
+              ))}
+            </motion.dl>
           </div>
-        </div>
-
-        {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-500 text-xs animate-bounce">
-          <span>Scroll Down</span>
-          <div className="w-5 h-8 border border-gray-600 rounded-full flex items-start justify-center pt-1">
-            <div className="w-1 h-2 bg-yellow-500 rounded-full" />
-          </div>
-        </div>
+        </Container>
+        <HeroScene className="relative -z-20 h-[24rem] sm:h-[30rem] lg:absolute lg:inset-0 lg:h-auto" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[62%] bg-gradient-to-r from-deep from-35% via-deep/80 via-65% to-transparent lg:block" />
       </section>
 
-      {/* Stats / Highlights */}
-      <section className="py-16 bg-[#060b17] border-y border-yellow-500/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
-            variants={stagger}
-            className="grid grid-cols-2 md:grid-cols-4 gap-6"
-          >
-            {highlights.map((h) => (
-              <motion.div key={h.label} variants={fadeUp} className="text-center">
-                <div className="text-4xl font-bold gold-text mb-1">{h.number}</div>
-                <div className="text-gray-400 text-sm">{h.label}</div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
+      <TopicTicker topics={["Price action", "Smart money", "Supply and demand", "Market structure", "Risk management", "Trading psychology", "Fundamentals", "Live sessions"]} />
+
+      <section className="relative isolate overflow-hidden py-20 sm:py-24">
+        <Aurora />
+        <Container className="grid items-center gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16">
+          <Reveal>
+            <Tag>Inside a lesson</Tag>
+            <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-5xl">See the chart <Accent>the way we teach it</Accent></h2>
+            <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-soft">
+              Every candle is part of a story. Pick a concept and watch the same chart explained three ways: where the trend turned,
+              where buyers stepped in, and how much to risk.
+            </p>
+            <Button href="/services" variant="outline" icon="arrow" className="mt-8">What you will learn</Button>
+          </Reveal>
+          <Reveal delay={0.1} className="min-w-0">
+            <Tilt className="beam glow-panel rounded-3xl bg-surface p-5 sm:p-7">
+              <LessonChart />
+            </Tilt>
+          </Reveal>
+        </Container>
       </section>
 
-      {/* Why Choose Us */}
-      <section className="py-20 bg-[#080d1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={stagger}
-          >
-            <motion.div variants={fadeUp} className="text-center mb-14">
-              <div className="text-yellow-500 text-sm uppercase tracking-widest mb-3">Why Choose Us</div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                The <span className="gold-text">Elite Advantage</span>
-              </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
-                We combine real market experience, proven strategies, and personalized mentorship 
-                to give every student the best chance at trading success.
-              </p>
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                { icon: "📈", title: "Live Market Trading", desc: "Watch real trades executed on live accounts — learn from authentic market experience, not theory alone." },
-                { icon: "🎓", title: "Structured Curriculum", desc: "From basics to advanced Smart Money Concepts — a step-by-step learning path designed for results." },
-                { icon: "🤝", title: "Personal Mentorship", desc: "Direct access to your mentor. Get answers, feedback, and guidance throughout your learning journey." },
-                { icon: "⏰", title: "Flexible Schedules", desc: "Morning, afternoon, and evening sessions available so trading education fits your life, not the other way." },
-                { icon: "🛡️", title: "Money Back Guarantee", desc: "We stand behind our programs with a money-back guarantee — your satisfaction and success matter to us." },
-                { icon: "🌟", title: "2+ Years Experience", desc: "Learn from a mentor who has been in the markets, tested strategies, and built proven trading systems." },
-              ].map((item) => (
-                <motion.div key={item.title} variants={fadeUp} className="card-glow bg-[#0a1020] rounded-2xl p-6">
-                  <div className="text-3xl mb-4">{item.icon}</div>
-                  <h3 className="text-white font-semibold text-lg mb-2">{item.title}</h3>
-                  <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Services Preview */}
-      <section className="py-20 bg-[#060b17]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={stagger}
-          >
-            <motion.div variants={fadeUp} className="text-center mb-14">
-              <div className="text-yellow-500 text-sm uppercase tracking-widest mb-3">What We Teach</div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                Our <span className="gold-text">Services</span>
-              </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
-                Comprehensive forex education covering every dimension of professional trading.
-              </p>
-            </motion.div>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-10">
-              {services.slice(0, 8).map((s) => (
-                <motion.div key={s.title} variants={fadeUp}
-                  className="card-glow bg-[#0a1020] rounded-xl p-5 flex items-start gap-3">
-                  <span className="text-2xl">{s.icon}</span>
-                  <div>
-                    <div className="text-white font-medium text-sm mb-1">{s.title}</div>
-                    <div className="text-gray-500 text-xs leading-relaxed">{s.description}</div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-
-            <motion.div variants={fadeUp} className="text-center">
-              <Link href="/services"
-                className="inline-block border border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10 px-8 py-3 rounded-full font-semibold transition-all">
-                View All Services →
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Courses Preview */}
-      <section className="py-20 bg-[#080d1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.1 }}
-            variants={stagger}
-          >
-            <motion.div variants={fadeUp} className="text-center mb-14">
-              <div className="text-yellow-500 text-sm uppercase tracking-widest mb-3">Choose Your Path</div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                Our <span className="gold-text">Packages</span>
-              </h2>
-              <p className="text-gray-400 max-w-2xl mx-auto">
-                Pick the program that fits your goals. Every package includes live market analysis and ongoing support.
-              </p>
-            </motion.div>
-
-            <div className="grid md:grid-cols-3 gap-6 mb-10">
-              {packages.map((pkg) => (
-                <motion.div key={pkg.name} variants={fadeUp}
-                  className={`rounded-2xl p-6 flex flex-col relative ${pkg.featured ? 'pricing-featured' : 'card-glow bg-[#0a1020]'}`}>
-                  {pkg.featured && (
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-yellow-500 text-black text-xs font-bold px-4 py-1 rounded-full">
-                      ⭐ MOST POPULAR
-                    </div>
-                  )}
-                  <div className="mb-4">
-                    <h3 className={`text-lg font-bold mb-2 ${pkg.featured ? 'gold-text' : 'text-white'}`}>{pkg.name}</h3>
-                    {pkg.salePrice ? (
-                      <div>
-                        <span className="text-gray-500 line-through text-sm">PKR {pkg.originalPrice}</span>
-                        <div className="text-3xl font-bold text-yellow-400">PKR {pkg.salePrice}</div>
-                      </div>
-                    ) : (
-                      <div className="text-2xl font-bold text-yellow-400">Contact for Price</div>
-                    )}
-                    <div className="text-gray-400 text-xs mt-1">Duration: {pkg.duration} • {pkg.timingType} Timing</div>
-                  </div>
-                  <ul className="space-y-2 mb-6 flex-1">
-                    {pkg.features.slice(0, 5).map((f) => (
-                      <li key={f} className="flex items-center gap-2 text-sm text-gray-300">
-                        <span className="text-yellow-500">✓</span> {f}
-                      </li>
-                    ))}
-                    {pkg.features.length > 5 && (
-                      <li className="text-yellow-500/70 text-xs">+{pkg.features.length - 5} more features</li>
-                    )}
-                  </ul>
-                  <a href={`https://wa.me/${brand.whatsapp}?text=Hi%2C%20I%27m%20interested%20in%20the%20${encodeURIComponent(pkg.name)}`}
-                    target="_blank" rel="noopener noreferrer"
-                    className={`text-center py-3 rounded-full font-semibold transition-all text-sm ${
-                      pkg.featured
-                        ? 'bg-yellow-500 hover:bg-yellow-400 text-black glow-btn'
-                        : 'border border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10'
-                    }`}>
-                    {pkg.cta}
-                  </a>
-                </motion.div>
-              ))}
-            </div>
-
-            <motion.div variants={fadeUp} className="text-center">
-              <Link href="/courses"
-                className="inline-block border border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10 px-8 py-3 rounded-full font-semibold transition-all">
-                View Full Details →
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Testimonials Preview */}
-      <section className="py-20 bg-[#060b17]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.1 }}
-            variants={stagger}
-          >
-            <motion.div variants={fadeUp} className="text-center mb-14">
-              <div className="text-yellow-500 text-sm uppercase tracking-widest mb-3">Student Success</div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                What Our <span className="gold-text">Students Say</span>
-              </h2>
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-              {testimonials.slice(0, 3).map((t) => (
-                <motion.div key={t.name} variants={fadeUp} className="testimonial-card rounded-2xl p-6">
-                  <div className="flex mb-3">{Array(t.rating).fill("⭐").join("")}</div>
-                  <p className="text-gray-300 text-sm leading-relaxed mb-4 italic">"{t.text}"</p>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-yellow-500/20 border border-yellow-500/30 flex items-center justify-center text-yellow-400 font-bold text-sm">
-                      {t.avatar}
-                    </div>
+      <section className="overflow-x-clip bg-deep py-20 sm:py-24">
+        <Container>
+          <SectionHeading
+            tag="What we teach"
+            title={<>Learn with <Accent>mentorship and live trading</Accent></>}
+            text="Join live sessions where charts, trade ideas and decisions are explained as the market moves."
+          />
+          <div className="grid gap-8 lg:grid-cols-[1fr_22rem] lg:gap-10">
+            <ul className="grid gap-3">
+              {features.map((f, i) => (
+                <li key={f.title}>
+                  <Reveal delay={i * 0.05} className="panel panel-hover flex h-full items-center gap-5 rounded-xl p-5">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent-fill text-on-accent"><f.icon className="size-5" aria-hidden="true" /></span>
                     <div>
-                      <div className="text-white font-medium text-sm">{t.name}</div>
-                      <div className="text-gray-500 text-xs">{t.location} • {t.course}</div>
+                      <h3 className="text-lg font-medium">{f.title}</h3>
+                      <p className="text-soft">{f.text}</p>
                     </div>
-                  </div>
-                </motion.div>
+                  </Reveal>
+                </li>
               ))}
-            </div>
-
-            <motion.div variants={fadeUp} className="text-center">
-              <Link href="/testimonials"
-                className="inline-block border border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10 px-8 py-3 rounded-full font-semibold transition-all">
-                Read All Reviews →
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
+            </ul>
+            <Reveal className="max-sm:-mx-5 max-lg:order-first sm:mx-auto sm:w-full sm:max-w-[30rem] lg:max-w-none">
+              <HomeVideo />
+            </Reveal>
+          </div>
+        </Container>
       </section>
 
-      {/* FAQ Preview */}
-      <section className="py-20 bg-[#080d1a]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={stagger}
-          >
-            <motion.div variants={fadeUp} className="text-center mb-14">
-              <div className="text-yellow-500 text-sm uppercase tracking-widest mb-3">Got Questions?</div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                Frequently <span className="gold-text">Asked Questions</span>
-              </h2>
-            </motion.div>
+      <section className="glow-side py-20 sm:py-24">
+        <Container>
+          <SectionHeading tag="Our courses" title={<>Professional <Accent>trading programs</Accent></>} text="Same core skills in every program. Choose the schedule and the level of support you want." />
+          <Programs />
+        </Container>
+      </section>
 
-            <div className="space-y-4 mb-10">
-              {faqs.slice(0, 5).map((faq) => (
-                <motion.details key={faq.question} variants={fadeUp}
-                  className="group card-glow bg-[#0a1020] rounded-xl overflow-hidden">
-                  <summary className="cursor-pointer flex items-center justify-between p-5 text-white font-medium hover:text-yellow-400 transition-colors list-none">
-                    {faq.question}
-                    <span className="text-yellow-500 group-open:rotate-180 transition-transform text-lg ml-4">▼</span>
-                  </summary>
-                  <div className="px-5 pb-5 text-gray-400 text-sm leading-relaxed border-t border-yellow-500/10 pt-4">
-                    {faq.answer}
+      <section className="glow-top bg-deep py-20 sm:py-24">
+        <Container className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+          <Reveal>
+            <Tag>Meet your mentor</Tag>
+            <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-5xl">Learn from <Accent>{brand.owner}</Accent></h2>
+            <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-soft">
+              {brand.owner} is a {brand.title.toLowerCase()} based in Lahore. He built his approach in live market conditions, and he
+              teaches the same way: how to plan a trade, control the risk and stay disciplined when it goes against you.
+            </p>
+            <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-soft">You get direct access to him for answers and feedback while you learn.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href={whatsappUrl("Hi, I'd like to book a consultation")} icon="whatsapp">Book a consultation</Button>
+              <Button href="/about" variant="outline" icon="arrow">About us</Button>
+            </div>
+          </Reveal>
+          <Tilt className="glow-panel relative mx-auto w-full max-w-md rounded-2xl bg-surface p-2">
+            <Portrait />
+            <div className="absolute inset-x-5 bottom-5 rounded-xl border border-line bg-page/90 px-5 py-3">
+              <p className="display font-semibold">{brand.owner}</p>
+              <p className="text-soft">{brand.title}</p>
+            </div>
+          </Tilt>
+        </Container>
+      </section>
+
+      <section className="py-20 sm:py-24">
+        <Container>
+          <SectionHeading tag="Why choose us" title={<>The <Accent>Elite advantage</Accent></>} />
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {reasons.map((r, i) => (
+              <li key={r.title}>
+                <Reveal delay={(i % 3) * 0.08} className="panel panel-hover flex h-full gap-5 rounded-xl p-6">
+                  <span className="grid size-14 shrink-0 place-items-center rounded-xl border border-line bg-surface-2 text-accent-ink"><r.icon className="size-6" aria-hidden="true" /></span>
+                  <div>
+                    <h3 className="text-lg font-semibold">{r.title}</h3>
+                    <p className="mt-1 leading-relaxed text-soft">{r.text}</p>
                   </div>
-                </motion.details>
-              ))}
-            </div>
-
-            <motion.div variants={fadeUp} className="text-center">
-              <Link href="/faq"
-                className="inline-block border border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10 px-8 py-3 rounded-full font-semibold transition-all">
-                View All FAQs →
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Container>
       </section>
 
-      {/* CTA Banner */}
-      <section className="py-20 bg-gradient-to-r from-[#0a1020] via-[#0d1a3a] to-[#0a1020] border-y border-yellow-500/20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            <motion.div variants={fadeUp}>
-              <div className="text-5xl mb-6">🚀</div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">
-                Ready to Start Your <span className="gold-text">Trading Journey?</span>
-              </h2>
-              <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
-                Join hundreds of students who have transformed their financial future with Elite Forex Institution. 
-                Limited spots available — enroll today!
-              </p>
-              <div className="flex flex-wrap gap-4 justify-center">
-                <a href={`https://wa.me/${brand.whatsapp}?text=Hi%2C%20I%27d%20like%20to%20enroll%20in%20Elite%20Forex%20Institution`}
-                  target="_blank" rel="noopener noreferrer"
-                  className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-10 py-4 rounded-full transition-all glow-btn text-lg">
-                  Join Now — WhatsApp
-                </a>
-                <Link href="/contact"
-                  className="border border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10 px-10 py-4 rounded-full font-semibold transition-all text-lg">
-                  Contact Us
-                </Link>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
+      <section className="glow-side overflow-hidden bg-deep py-20 sm:py-24">
+        <Container>
+          <SectionHeading tag="The difference" title={<>Stop guessing, <Accent>start planning</Accent></>} />
+          <div className="grid gap-6 lg:grid-cols-2">
+            <PlanCard title="Learning alone" items={without} />
+            <PlanCard title={`With ${brand.name}`} items={withUs} good />
+          </div>
+        </Container>
       </section>
-    </div>
+
+      <section className="py-20 sm:py-24">
+        <Container><SectionHeading tag="Testimonials" title={<>What our <Accent>students say</Accent></>} /></Container>
+        <ReviewMarquee />
+      </section>
+
+      <section className="bg-deep py-20 sm:py-24">
+        <Container className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <Tag>FAQ</Tag>
+            <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-5xl">Still have questions? <Accent>We have answers</Accent></h2>
+            <Button href="/faq" variant="outline" icon="arrow" className="mt-8">See all questions</Button>
+          </Reveal>
+          <Accordion
+            items={faqs.filter((f) =>
+              ["Do I need prior trading experience?", "Can I trade part-time?", "What trading platforms do you support?", "Is there any risk involved?", "Do you guarantee profits?"].includes(f.question),
+            )}
+          />
+        </Container>
+      </section>
+
+      <ClosingCta />
+    </>
   );
 }

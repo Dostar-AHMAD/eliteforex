@@ -1,3 +1,21 @@
+import {
+  Activity,
+  Award,
+  BadgeCheck,
+  Brain,
+  CandlestickChart,
+  Clock,
+  Eye,
+  Landmark,
+  Layers,
+  ListChecks,
+  MonitorPlay,
+  Newspaper,
+  Scale,
+  TrendingUp,
+  UserRound,
+} from "lucide-react";
+
 export const brand = {
   name: "Elite Forex Institution",
   tagline: "Master the markets with precision",
@@ -6,7 +24,13 @@ export const brand = {
   email: "eliteforexinstitution@gmail.com",
   phone: "+92-334-4446154",
   whatsapp: "+923344446154",
-  location: "1st Floor, Royal Business Tower, Link Road, Mughalpura, Lahore",
+  location: "Askari Corporate Tower, Liberty Roundabout, Main Boulevard, Gulberg III, Lahore",
+  mapUrl: "https://maps.app.goo.gl/YHYXx7edLhnTd4jT9",
+  homeVideo: {
+    id: "7711353530518342930",
+    title: "What is forex trading?",
+    url: "https://www.tiktok.com/@eliteforexinstitute/video/7711353530518342930",
+  },
   youtube: "https://youtube.com/@eliteforexinstitute-d5v?si=V1mLHR7LILYHhAMj",
   instagram: "https://www.instagram.com/eliteforexinstitute?igsh=bWQwMzNpZXNqbGE1",
   linkedin: "https://www.linkedin.com/in/elite-forex-institute-25854b3ba",
@@ -15,28 +39,28 @@ export const brand = {
 };
 
 export const services = [
-  { icon: "📊", title: "Real Analysis", description: "Live market analysis and real-time trade setups shared with students." },
-  { icon: "📰", title: "Fundamental Analysis", description: "Understand economic events and news that drive market movements." },
-  { icon: "🎯", title: "Complete Price Action", description: "Master reading charts without indicators using pure price movements." },
-  { icon: "⚖️", title: "Supply & Demand", description: "Identify key supply and demand zones to trade with institutional flow." },
-  { icon: "🧠", title: "Smart Money Concept", description: "Trade alongside institutions using smart money trading strategies." },
-  { icon: "🏗️", title: "Structure Based Trading", description: "Understand market structure to identify trend direction and reversals." },
-  { icon: "💡", title: "Trading Psychology", description: "Build the right mindset, discipline, and emotional control for trading." },
-  { icon: "✅", title: "Proven Strategies", description: "Battle-tested strategies with a track record of consistent results." },
-  { icon: "💰", title: "Real Account Trading", description: "Watch live trades executed on real accounts for authentic learning." },
-  { icon: "🕐", title: "Flexible Timings", description: "Multiple session times available to fit your daily schedule." },
-  { icon: "👤", title: "One to One Session", description: "Personalized coaching sessions tailored to your individual needs." },
-  { icon: "🔒", title: "Money Back Guarantee", description: "We stand by our quality — full refund if conditions are not met." },
+  { icon: Activity, title: "Real Analysis", description: "Live market analysis and real-time trade setups shared with students." },
+  { icon: Newspaper, title: "Fundamental Analysis", description: "Understand economic events and news that drive market movements." },
+  { icon: CandlestickChart, title: "Complete Price Action", description: "Master reading charts without indicators using pure price movements." },
+  { icon: Layers, title: "Supply & Demand", description: "Identify key supply and demand zones to trade with institutional flow." },
+  { icon: Landmark, title: "Smart Money Concept", description: "Trade alongside institutions using smart money trading strategies." },
+  { icon: TrendingUp, title: "Structure Based Trading", description: "Understand market structure to identify trend direction and reversals." },
+  { icon: Brain, title: "Trading Psychology", description: "Build the right mindset, discipline, and emotional control for trading." },
+  { icon: ListChecks, title: "Proven Strategies", description: "Battle-tested strategies with a track record of consistent results." },
+  { icon: MonitorPlay, title: "Real Account Trading", description: "Watch live trades executed on real accounts for authentic learning." },
+  { icon: Clock, title: "Flexible Timings", description: "Multiple session times available to fit your daily schedule." },
+  { icon: UserRound, title: "One to One Session", description: "Personalized coaching sessions tailored to your individual needs." },
+  { icon: BadgeCheck, title: "Money Back Guarantee", description: "We stand by our quality — full refund if conditions are not met." },
 ];
 
 export const packages = [
   {
     name: "Basic Group Session",
     originalPrice: "40,000",
-    salePrice: "28,000",
+    salePrice: "30,000",
     currency: "PKR",
     duration: "30 Days",
-    timing: "2pm–3pm OR 5pm–6pm",
+    timing: "4pm–5pm OR 6pm–7pm",
     timingType: "Fixed",
     featured: false,
     features: [
@@ -227,17 +251,17 @@ export const highlights = [
 
 export const values = [
   {
-    icon: "🛡️",
+    icon: Scale,
     title: "Integrity",
     description: "We teach with honesty and transparency, never overpromising results or misleading our students.",
   },
   {
-    icon: "🔍",
+    icon: Eye,
     title: "Transparency",
     description: "Live account trading, real results, and open communication — what you see is what you get.",
   },
   {
-    icon: "⭐",
+    icon: Award,
     title: "Excellence",
     description: "We continuously refine our curriculum to deliver world-class forex education at every level.",
   },

@@ -1,118 +1,83 @@
-import { motion } from "framer-motion";
-import { Link } from "wouter";
-import { services, brand } from "@/data/content";
+import { services } from "@/data/content";
+import LearningPath from "@/components/site/LearningPath";
+import { ClosingCta, Container, PageHero, Reveal } from "@/components/site/ui";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-const stagger = { show: { transition: { staggerChildren: 0.08 } } };
+const groups = [
+  {
+    title: "Reading the market",
+    names: ["Real Analysis", "Fundamental Analysis", "Complete Price Action", "Supply & Demand", "Smart Money Concept", "Structure Based Trading"],
+  },
+  { title: "Putting it into practice", names: ["Trading Psychology", "Proven Strategies", "Real Account Trading"] },
+  { title: "Learning your way", names: ["Flexible Timings", "One to One Session", "Money Back Guarantee"] },
+];
+
+const audience = [
+  { title: "Absolute beginners", desc: "No prior knowledge needed. We start from zero and build a strong foundation." },
+  { title: "Intermediate traders", desc: "Already trading but not getting results? Work on your strategy and your psychology." },
+  { title: "Working professionals", desc: "Flexible session timings let you learn without disrupting your work." },
+  { title: "Prop firm aspirants", desc: "Prepare for funded account challenges with a curriculum that covers them." },
+  { title: "Investors", desc: "Manage your own capital with proper risk management behind every decision." },
+  { title: "Stay-at-home parents", desc: "Study part-time from home, on a schedule that suits your family." },
+];
 
 export default function Services() {
   return (
-    <div className="pt-20">
-      {/* Hero */}
-      <section className="py-24 bg-gradient-to-b from-[#050b18] to-[#080d1a] relative overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.03]"
-          style={{backgroundImage: 'linear-gradient(rgba(212,175,55,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,0.5) 1px, transparent 1px)', backgroundSize: '60px 60px'}} />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial="hidden" animate="show" variants={stagger} className="text-center">
-            <motion.div variants={fadeUp} className="text-yellow-500 text-sm uppercase tracking-widest mb-3">What We Offer</motion.div>
-            <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl font-bold text-white mb-6">
-              Our <span className="gold-text">Services</span>
-            </motion.h1>
-            <motion.p variants={fadeUp} className="text-gray-300 text-lg max-w-3xl mx-auto leading-relaxed">
-              A comprehensive suite of forex education and mentorship services designed to take you 
-              from beginner to professional trader.
-            </motion.p>
-          </motion.div>
-        </div>
-      </section>
+    <>
+      <PageHero
+        pageTitle="Services"
+        lines={["What you will learn,", "and how"]}
+        intro="Forex education and mentorship that takes you from the first chart to trading with a plan."
+      />
 
-      {/* Services Grid */}
-      <section className="py-20 bg-[#080d1a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.1 }}
-            variants={stagger}
-            className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-          >
-            {services.map((s, i) => (
-              <motion.div
-                key={s.title}
-                variants={fadeUp}
-                custom={i}
-                className="card-glow bg-[#0a1020] rounded-2xl p-6 flex flex-col items-start"
-              >
-                <div className="text-4xl mb-4">{s.icon}</div>
-                <h3 className="text-white font-semibold text-lg mb-3">{s.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed flex-1">{s.description}</p>
-                <div className="mt-4 w-8 h-0.5 bg-gradient-to-r from-yellow-500 to-yellow-600/30 rounded-full" />
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Who is this for */}
-      <section className="py-20 bg-[#060b17]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.2 }} variants={stagger}>
-            <motion.div variants={fadeUp} className="text-center mb-14">
-              <div className="text-yellow-500 text-sm uppercase tracking-widest mb-3">Is This For You?</div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-white">
-                Who Should <span className="gold-text">Join Us?</span>
-              </h2>
-            </motion.div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                { icon: "🎓", title: "Absolute Beginners", desc: "No prior knowledge needed. We start from zero and build your foundation strong." },
-                { icon: "📈", title: "Intermediate Traders", desc: "Already trading but not profitable? Our strategies and psychology sessions will transform your approach." },
-                { icon: "💼", title: "Working Professionals", desc: "Flexible session timings allow you to learn trading without disrupting your work schedule." },
-                { icon: "🎯", title: "Prop Firm Aspirants", desc: "Looking to pass funded account challenges? Our curriculum is specifically designed to help." },
-                { icon: "💰", title: "Investors", desc: "Want to manage your own capital? Learn how to trade safely with proper risk management." },
-                { icon: "👨‍👩‍👧", title: "Stay-at-home Parents", desc: "Trade part-time from home and build an additional income stream on your own schedule." },
-              ].map((item) => (
-                <motion.div key={item.title} variants={fadeUp}
-                  className="flex items-start gap-4 p-6 bg-[#0a1020] rounded-xl border border-yellow-500/15 hover:border-yellow-500/30 transition-all">
-                  <span className="text-3xl">{item.icon}</span>
-                  <div>
-                    <div className="text-white font-semibold mb-2">{item.title}</div>
-                    <div className="text-gray-400 text-sm leading-relaxed">{item.desc}</div>
-                  </div>
-                </motion.div>
-              ))}
+      <section className="bg-surface py-20 sm:py-28">
+        <Container className="space-y-20">
+          {groups.map((group) => (
+            <div key={group.title} className="grid gap-8 lg:grid-cols-[1fr_2.2fr] lg:gap-16">
+              <Reveal className="lg:sticky lg:top-28 lg:self-start">
+                <h2 className="max-w-[12ch] text-3xl font-bold leading-tight sm:text-4xl">{group.title}</h2>
+              </Reveal>
+              <ul className="grid gap-x-10 border-t border-line sm:grid-cols-2">
+                {services
+                  .filter((s) => group.names.includes(s.title))
+                  .map((s) => (
+                    <li key={s.title} className="group border-b border-line">
+                      <Reveal className="flex gap-4 py-7">
+                        <s.icon
+                          className="mt-0.5 size-6 shrink-0 text-accent-ink transition-transform duration-300 group-hover:-translate-y-1"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <h3 className="text-xl font-bold">{s.title}</h3>
+                          <p className="mt-1.5 leading-relaxed text-soft">{s.description}</p>
+                        </div>
+                      </Reveal>
+                    </li>
+                  ))}
+              </ul>
             </div>
-          </motion.div>
-        </div>
+          ))}
+        </Container>
       </section>
 
-      {/* CTA */}
-      <section className="py-20 bg-[#080d1a]">
-        <div className="max-w-4xl mx-auto px-4 text-center">
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger}>
-            <motion.h2 variants={fadeUp} className="text-3xl sm:text-4xl font-bold text-white mb-4">
-              Ready to <span className="gold-text">Get Started?</span>
-            </motion.h2>
-            <motion.p variants={fadeUp} className="text-gray-300 text-lg mb-8">
-              Pick a course package that suits you and begin your trading education today.
-            </motion.p>
-            <motion.div variants={fadeUp} className="flex flex-wrap gap-4 justify-center">
-              <Link href="/courses"
-                className="bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-10 py-4 rounded-full transition-all glow-btn">
-                View Packages
-              </Link>
-              <a href={`https://wa.me/${brand.whatsapp}`} target="_blank" rel="noopener noreferrer"
-                className="border border-yellow-500/50 text-yellow-400 hover:bg-yellow-500/10 px-10 py-4 rounded-full font-semibold transition-all">
-                WhatsApp Us
-              </a>
-            </motion.div>
-          </motion.div>
-        </div>
+      <section className="py-20 sm:py-28">
+        <Container>
+          <Reveal><h2 className="text-4xl font-bold leading-[1.08] sm:text-5xl">Who it suits</h2></Reveal>
+          <ul className="mt-12 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+            {audience.map((a, i) => (
+              <li key={a.title}>
+                <Reveal delay={(i % 3) * 0.08}>
+                  <h3 className="text-xl font-bold">{a.title}</h3>
+                  <p className="mt-2 max-w-[40ch] text-lg leading-relaxed text-soft">{a.desc}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </Container>
       </section>
-    </div>
+
+      <LearningPath />
+
+      <ClosingCta title="Find the program that fits" />
+    </>
   );
 }

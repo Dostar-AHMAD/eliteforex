@@ -1,119 +1,82 @@
 import { Link } from "wouter";
+import { Instagram, Linkedin, Youtube } from "lucide-react";
+import { Container, WhatsAppIcon, whatsappUrl } from "@/components/site/ui";
 import { brand } from "@/data/content";
+
+const pages = [
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Courses", href: "/courses" },
+  { label: "Testimonials", href: "/testimonials" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
+];
+const legal = [
+  { label: "Risk disclaimer", href: "/disclaimer" },
+  { label: "Terms & conditions", href: "/terms" },
+  { label: "Privacy policy", href: "/privacy" },
+];
+const social = [
+  { label: "YouTube", href: brand.youtube, icon: <Youtube className="size-5" /> },
+  { label: "Instagram", href: brand.instagram, icon: <Instagram className="size-5" /> },
+  { label: "LinkedIn", href: brand.linkedin, icon: <Linkedin className="size-5" /> },
+  { label: "WhatsApp", href: whatsappUrl(), icon: <WhatsAppIcon /> },
+];
+
+function LinkColumn({ title, links }: { title: string; links: typeof pages }) {
+  return (
+    <div>
+      <h2 className="text-base font-semibold tracking-normal text-ink">{title}</h2>
+      <ul className="mt-3">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="inline-block py-1.5 transition-colors hover:text-accent-ink">{l.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export default function Footer() {
   return (
-    <footer className="bg-[#04080f] border-t border-yellow-500/15 pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
-          {/* Brand */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
-              <img src="/logo.png" alt="Logo" className="h-12 w-12 rounded-full border border-yellow-500/30" />
-              <div>
-                <div className="font-bold text-lg gold-text">Elite Forex Institution</div>
-                <div className="text-xs text-yellow-200/50">Master the markets with precision</div>
-              </div>
-            </div>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
-              Pakistan's premier forex education and trading mentorship brand. Building confident, 
-              disciplined, and profitable traders since 2022.
-            </p>
-            {/* Social Icons */}
-            <div className="flex items-center gap-3">
-              <a href={brand.youtube} target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-red-600/20 border border-red-500/30 flex items-center justify-center text-red-400 hover:bg-red-600/40 transition-all text-sm">
-                ▶
-              </a>
-              <a href={brand.instagram} target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-pink-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400 hover:bg-pink-500/40 transition-all text-sm">
-                📷
-              </a>
-              <a href={brand.linkedin} target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 hover:bg-blue-600/40 transition-all text-sm">
-                in
-              </a>
-              <a href={`https://wa.me/${brand.whatsapp}`} target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-green-600/20 border border-green-500/30 flex items-center justify-center text-green-400 hover:bg-green-600/40 transition-all text-sm">
-                💬
-              </a>
-            </div>
-          </div>
-
-          {/* Quick Links */}
+    <footer className="bg-deep text-soft">
+      <Container className="pb-24 pt-16 sm:pb-10">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_0.7fr_0.9fr_1.4fr]">
           <div>
-            <h4 className="text-yellow-400 font-semibold text-sm mb-4 uppercase tracking-wider">Quick Links</h4>
-            <ul className="space-y-2">
-              {[
-                { label: "Home", href: "/" },
-                { label: "About Us", href: "/about" },
-                { label: "Services", href: "/services" },
-                { label: "Courses", href: "/courses" },
-                { label: "Testimonials", href: "/testimonials" },
-                { label: "FAQ", href: "/faq" },
-                { label: "Contact", href: "/contact" },
-              ].map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="text-gray-400 hover:text-yellow-400 text-sm transition-colors">
-                    → {l.label}
-                  </Link>
+            <img src="/logo-mark.png?v=2" alt="" className="h-20 w-auto" />
+            <p className="display mt-4 text-xl font-bold text-ink">{brand.name}</p>
+            <p className="mt-1">{brand.tagline}</p>
+            <ul className="mt-5 flex gap-2">
+              {social.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="grid size-11 place-items-center rounded-lg border border-line text-ink transition-colors hover:border-accent-ink hover:text-accent-ink"
+                  >
+                    {s.icon}
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
-
-          {/* Contact Info */}
+          <LinkColumn title="Pages" links={pages} />
+          <LinkColumn title="Legal" links={legal} />
           <div>
-            <h4 className="text-yellow-400 font-semibold text-sm mb-4 uppercase tracking-wider">Contact</h4>
-            <ul className="space-y-3 text-sm text-gray-400">
-              <li>
-                <a href={`mailto:${brand.email}`} className="hover:text-yellow-400 transition-colors break-all">
-                  📧 {brand.email}
-                </a>
-              </li>
-              <li>
-                <a href={`https://wa.me/${brand.whatsapp}`} target="_blank" rel="noopener noreferrer"
-                  className="hover:text-yellow-400 transition-colors">
-                  📱 {brand.phone}
-                </a>
-              </li>
-              <li className="leading-relaxed">
-                📍 {brand.location}
-              </li>
-            </ul>
-
-            <div className="mt-6">
-              <h4 className="text-yellow-400 font-semibold text-sm mb-3 uppercase tracking-wider">Legal</h4>
-              <ul className="space-y-2">
-                {[
-                  { label: "Risk Disclaimer", href: "/disclaimer" },
-                  { label: "Terms & Conditions", href: "/terms" },
-                  { label: "Privacy Policy", href: "/privacy" },
-                ].map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className="text-gray-500 hover:text-yellow-400 text-xs transition-colors">
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <h2 className="text-base font-semibold tracking-normal text-ink">Contact</h2>
+            <address className="mt-3 space-y-3 not-italic">
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="block hover:text-accent-ink">{brand.phone}</a>
+              <a href={`mailto:${brand.email}`} className="block break-words hover:text-accent-ink">{brand.email}</a>
+              <a href={brand.mapUrl} target="_blank" rel="noopener noreferrer" className="block max-w-[32ch] hover:text-accent-ink">{brand.location}</a>
+            </address>
           </div>
         </div>
-
-        {/* Disclaimer */}
-        <div className="border-t border-yellow-500/10 pt-6 mb-6">
-          <p className="text-xs text-gray-600 leading-relaxed text-center max-w-4xl mx-auto">
-            ⚠️ {brand.disclaimer}
-          </p>
-        </div>
-
-        {/* Bottom */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-gray-600">
-          <div>© {new Date().getFullYear()} Elite Forex Institution. All rights reserved.</div>
-          <div>Designed for educational excellence | Lahore, Pakistan</div>
-        </div>
-      </div>
+        <p className="mt-14 max-w-[110ch] border-t border-line pt-6 text-sm leading-relaxed">{brand.disclaimer}</p>
+        <p className="mt-4 text-sm">© {new Date().getFullYear()} {brand.name}</p>
+      </Container>
     </footer>
   );
 }
