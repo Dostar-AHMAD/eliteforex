@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Instagram, Linkedin, Youtube } from "lucide-react";
-import { Container, WhatsAppIcon, whatsappUrl } from "@/components/site/ui";
+import { Button, Container, WhatsAppIcon, whatsappUrl } from "@/components/site/ui";
 import { brand } from "@/data/content";
 
 const pages = [
@@ -41,7 +41,7 @@ function LinkColumn({ title, links }: { title: string; links: typeof pages }) {
 export default function Footer() {
   return (
     <footer className="bg-deep text-soft">
-      <Container className="pb-24 pt-16 sm:pb-10">
+      <Container className="pb-44 pt-16 lg:pb-10">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_0.7fr_0.9fr_1.4fr]">
           <div>
             <img src="/logo-mark.png?v=2" alt="" className="h-20 w-auto" />
@@ -72,6 +72,7 @@ export default function Footer() {
               <a href={`mailto:${brand.email}`} className="block break-words hover:text-accent-ink">{brand.email}</a>
               <a href={brand.mapUrl} target="_blank" rel="noopener noreferrer" className="block max-w-[32ch] hover:text-accent-ink">{brand.location}</a>
             </address>
+            <Button href={brand.directionsUrl} variant="outline" icon="directions" className="mt-4">Get directions</Button>
           </div>
         </div>
         <p className="mt-14 max-w-[110ch] border-t border-line pt-6 text-sm leading-relaxed">{brand.disclaimer}</p>

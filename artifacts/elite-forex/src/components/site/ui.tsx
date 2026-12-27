@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, CalendarCheck, Navigation, Plus } from "lucide-react";
 import { brand } from "@/data/content";
+import { useDemo } from "@/lib/demo-context";
 import { cn } from "@/lib/utils";
 
 export const EASE = [0.16, 1, 0.3, 1] as const;
@@ -29,6 +30,30 @@ const buttonStyles = {
   outline: "border border-edge bg-surface text-ink hover:border-accent-ink hover:text-accent-ink",
 };
 
+const buttonBase =
+  "group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 py-3 text-center font-semibold transition-colors duration-200";
+
+/** Opens the demo class popup. */
+export function DemoButton({
+  course,
+  variant = "solid",
+  className,
+  children = "Book a demo class",
+}: {
+  course?: string;
+  variant?: keyof typeof buttonStyles;
+  className?: string;
+  children?: ReactNode;
+}) {
+  const openDemo = useDemo();
+  return (
+    <button type="button" onClick={() => openDemo(course)} className={cn(buttonBase, buttonStyles[variant], className)}>
+      <CalendarCheck className="size-5 shrink-0" aria-hidden="true" />
+      {children}
+    </button>
+  );
+}
+
 export function Button({
   href,
   variant = "solid",
@@ -38,18 +63,15 @@ export function Button({
 }: {
   href: string;
   variant?: keyof typeof buttonStyles;
-  icon?: "arrow" | "whatsapp";
+  icon?: "arrow" | "whatsapp" | "directions";
   className?: string;
   children: ReactNode;
 }) {
-  const classes = cn(
-    "group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-6 py-3 text-center font-semibold transition-colors duration-200",
-    buttonStyles[variant],
-    className,
-  );
+  const classes = cn(buttonBase, buttonStyles[variant], className);
   const content = (
     <>
       {icon === "whatsapp" && <WhatsAppIcon className="shrink-0" />}
+      {icon === "directions" && <Navigation className="size-5 shrink-0" aria-hidden="true" />}
       {children}
       {icon === "arrow" && (
         <ArrowRight className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
@@ -111,9 +133,9 @@ export function Portrait({ className }: { className?: string }) {
   return (
     <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
       <motion.img
-        src="/profile.jpg"
-        width={842}
-        height={920}
+        src="/mentor.jpg"
+        width={1000}
+        height={1093}
         alt={`${brand.owner}, ${brand.title}`}
         variants={{
           hidden: { clipPath: "inset(100% 0% 0% 0% round 16px)" },
@@ -291,7 +313,8 @@ export function ClosingCta({
           <h2 className="mx-auto max-w-[22ch] text-3xl font-semibold leading-tight sm:text-5xl">{title}</h2>
           <p className="mx-auto mt-5 max-w-[52ch] text-lg leading-relaxed text-soft">{text}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button href={whatsappUrl(message)} icon="whatsapp">Message us</Button>
+            <DemoButton />
+            <Button href={whatsappUrl(message)} variant="outline" icon="whatsapp">Message us</Button>
             <Button href={secondary.href} variant="outline">{secondary.label}</Button>
           </div>
         </Reveal>

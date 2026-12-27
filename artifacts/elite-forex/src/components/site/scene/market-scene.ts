@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { createCrest } from "./crest";
 
 const FLOOR = -1.75;
 const SPACING = 0.52;
@@ -42,6 +43,10 @@ export function createMarketScene(canvas: HTMLCanvasElement, { still, onReady }:
 
   const world = new THREE.Group();
   scene.add(world);
+
+  const crest = createCrest();
+  crest.scale.setScalar(0.94);
+  world.add(crest);
 
   // ---------- candlesticks
   const bodyGeometry = new RoundedBoxGeometry(1, 1, 1, 3, 0.09);
@@ -141,6 +146,8 @@ export function createMarketScene(canvas: HTMLCanvasElement, { still, onReady }:
   const mirror = new THREE.Group();
   mirror.scale.y = -1;
   mirror.position.y = FLOOR * 2;
+  const crestMirror = crest.clone();
+  mirror.add(crestMirror);
   for (const lane of lanes) {
     for (const source of [lane.bodies, lane.wicks]) {
       const copy = new THREE.InstancedMesh(source.geometry, source.material as THREE.Material, lane.count);
@@ -175,7 +182,7 @@ export function createMarketScene(canvas: HTMLCanvasElement, { still, onReady }:
   const dust = new THREE.Points(dustGeometry, new THREE.PointsMaterial({ color: 0x8ff3f5, size: 0.022, transparent: true, opacity: 0.55, depthWrite: false }));
   world.add(dust);
 
-  // ---------- soft halo behind the portrait, much cheaper than a bloom pass
+  // ---------- soft halo behind the shield, much cheaper than a bloom pass
   const glowCanvas = document.createElement("canvas");
   glowCanvas.width = glowCanvas.height = 128;
   const paint = glowCanvas.getContext("2d")!;
@@ -214,6 +221,11 @@ export function createMarketScene(canvas: HTMLCanvasElement, { still, onReady }:
     for (const lane of lanes) updateLane(lane, time + 40, intro);
     updateLine(time + 40, intro);
 
+    crest.position.y = 0.42 + Math.sin(time * 0.9) * 0.07 + (1 - settle) * 1.2;
+    crest.rotation.y = -0.34 + (1 - settle) * -Math.PI * 1.5 + Math.sin(time * 0.5) * 0.3 + eased.x * 0.4 + easedScroll * 2.2;
+    crest.rotation.x = Math.sin(time * 0.7) * 0.03 - eased.y * 0.16;
+    crestMirror.position.copy(crest.position);
+    crestMirror.rotation.copy(crest.rotation);
     dust.rotation.y = time * 0.012;
 
     camera.position.set(eased.x * 0.55, 0.95 + eased.y * 0.3 + easedScroll * 1.7, 10.4 + (1 - settle) * 4 - easedScroll * 1.6);
@@ -255,7 +267,7 @@ export function createMarketScene(canvas: HTMLCanvasElement, { still, onReady }:
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.fov = small ? 40 : 36;
-    // On wide screens the glow sits in the right half, behind the portrait, beside the headline.
+    // On wide screens the shield sits in the right half, beside the headline.
     if (window.innerWidth >= 1024) camera.setViewOffset(width, height, -Math.min(width * 0.235, 380), 0, width, height);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();

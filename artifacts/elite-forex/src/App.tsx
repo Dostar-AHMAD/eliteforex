@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { MotionConfig, motion } from "framer-motion";
+import DemoProvider from "@/components/site/DemoPopup";
 import { usePointerSpotlight } from "@/components/site/motion";
 import Navbar from "@/layout/Navbar";
 import Footer from "@/layout/Footer";
@@ -25,7 +26,7 @@ function Router() {
   const [location] = useLocation();
   usePointerSpotlight();
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
       <Navbar />
       <motion.main
         key={location}
@@ -60,7 +61,9 @@ function App() {
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <MotionConfig reducedMotion="user">
-            <Router />
+            <DemoProvider>
+              <Router />
+            </DemoProvider>
           </MotionConfig>
         </WouterRouter>
         <Toaster />

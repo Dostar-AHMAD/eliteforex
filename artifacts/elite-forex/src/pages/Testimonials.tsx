@@ -5,7 +5,7 @@ const stats = [
   { num: "500+", label: "Students trained" },
   { num: "4.9/5", label: "Average rating" },
   { num: "95%", label: "Satisfaction rate" },
-  { num: "2+", label: "Years teaching and trading" },
+  { num: "3+", label: "Years teaching and trading" },
 ];
 
 export default function Testimonials() {
@@ -50,7 +50,7 @@ export default function Testimonials() {
         <Container>
           <Reveal>
             <figure className="grid items-center gap-8 md:grid-cols-[14rem_1fr] md:gap-14">
-              <img src="/profile.jpg" alt="" className="aspect-square w-40 rounded-2xl object-cover object-top md:w-full" />
+              <img src="/mentor.jpg" alt="" className="aspect-square w-40 rounded-2xl object-cover object-top md:w-full" />
               <div>
                 <blockquote className="max-w-[34ch] text-2xl font-semibold leading-snug sm:text-3xl">
                   “My mission is not just to teach forex. It is to build confident, disciplined and financially independent

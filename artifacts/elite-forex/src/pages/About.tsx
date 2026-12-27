@@ -1,6 +1,6 @@
 import { MapPin } from "lucide-react";
 import { brand, highlights, values } from "@/data/content";
-import { ClosingCta, Container, CountUp, PageHero, Portrait, Reveal } from "@/components/site/ui";
+import { Button, ClosingCta, Container, CountUp, PageHero, Portrait, Reveal } from "@/components/site/ui";
 
 const foundation = [
   {
@@ -33,7 +33,7 @@ export default function About() {
             <p className="mt-2 text-lg font-semibold text-accent-ink">{brand.title}</p>
             <div className="mt-8 max-w-[62ch] space-y-5 text-lg leading-relaxed text-soft">
               <p>
-                {brand.owner} founded the institution after more than two years of hands-on work in the forex market. He
+                {brand.owner} founded the institution after more than three years of hands-on work in the forex market. He
                 developed his strategies from the ground up, in real conditions, through discipline and smart money
                 principles.
               </p>
@@ -50,6 +50,7 @@ export default function About() {
               <MapPin className="mt-0.5 size-5 shrink-0 text-accent-ink" aria-hidden="true" />
               <a href={brand.mapUrl} target="_blank" rel="noopener noreferrer" className="underline decoration-edge underline-offset-4 hover:text-accent-ink">{brand.location}</a>
             </p>
+            <Button href={brand.directionsUrl} variant="outline" icon="directions" className="mt-5">Get directions</Button>
           </Reveal>
           <Portrait />
         </Container>

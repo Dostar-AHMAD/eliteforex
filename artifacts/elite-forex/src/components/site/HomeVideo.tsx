@@ -2,24 +2,24 @@ import { useEffect, useState } from "react";
 import { Play } from "lucide-react";
 import { brand } from "@/data/content";
 
-const cover = "group absolute inset-0 block size-full text-left sm:rounded-2xl";
+const cover = "group absolute inset-0 block size-full text-left lg:rounded-2xl";
 
 /**
- * Shows the cover picture first and loads TikTok's player only once someone presses play.
- * If TikTok refuses to play it here, the cover returns as a link to the video on TikTok.
+ * Shows the cover picture first, then plays our own video file on the page once someone presses play.
+ * Without a file it uses TikTok's player. If neither will play, the cover becomes a link to TikTok.
  */
 export default function HomeVideo() {
   const [state, setState] = useState<"cover" | "playing" | "blocked">("cover");
-  const { id, title, url } = brand.homeVideo;
+  const { file, id, title, url } = brand.homeVideo;
 
   useEffect(() => {
-    if (state !== "playing") return;
+    if (state !== "playing" || file) return;
     const onMessage = (e: MessageEvent) => {
       if (e.origin === "https://www.tiktok.com" && e.data?.type === "onPlayerError") setState("blocked");
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [state]);
+  }, [state, file]);
 
   const picture = (
     <>
@@ -44,8 +44,20 @@ export default function HomeVideo() {
   );
 
   return (
-    <div className="glow-panel relative aspect-[9/16] w-full overflow-hidden bg-deep max-sm:border-x-0 sm:rounded-2xl">
-      {state === "playing" && (
+    <div className="glow-panel relative aspect-[9/16] w-full overflow-hidden bg-deep max-lg:border-x-0 sm:max-lg:aspect-[4/5] lg:rounded-2xl">
+      {state === "playing" && file && (
+        <video
+          src={file}
+          poster="/video-cover.jpg"
+          aria-label={title}
+          controls
+          autoPlay
+          playsInline
+          onError={() => setState("blocked")}
+          className="absolute inset-0 size-full bg-deep object-contain"
+        />
+      )}
+      {state === "playing" && !file && (
         <iframe
           src={`https://www.tiktok.com/player/v1/${id}?autoplay=1&rel=0&description=0&music_info=0`}
           title={title}

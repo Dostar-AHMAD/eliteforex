@@ -2,14 +2,14 @@ import { CalendarDays, Check, Clock } from "lucide-react";
 import { packages } from "@/data/content";
 import { cn } from "@/lib/utils";
 import { Tilt } from "./motion";
-import { Button, Reveal, whatsappUrl } from "./ui";
+import { Button, DemoButton, Reveal, whatsappUrl } from "./ui";
 
 const toNumber = (price: string) => Number(price.replace(/,/g, ""));
 
 const pictures = [
   { src: "/course-basic-photo.jpg", alt: "A class at their desks watching a teacher present charts on a screen" },
-  { src: "/course-elite-photo.jpg", alt: "A small group working on laptops around a meeting table" },
-  { src: "/course-one-to-one-photo.jpg", alt: "Two men in office wear discussing charts beside a laptop" },
+  { src: "/course-elite-table.jpg", alt: "Three men with laptops at a round table while one of them explains" },
+  { src: "/course-one-to-one-desk.jpg", alt: "A mentor and a student in suits talking across a desk" },
 ];
 
 /** Each program leads with what it adds to the one before, so the differences are easy to see. */
@@ -64,7 +64,7 @@ export default function Programs() {
                     )}
                   </div>
                   <p className="mt-5 border-t border-line pt-5 font-semibold">
-                    {previous ? `Everything in ${previous.name.replace(" Session", "")}, plus:` : "What you get:"}
+                    {previous ? `Everything in ${previous.name}, plus:` : "What you get:"}
                   </p>
                   <ul className="mb-7 mt-3 space-y-2">
                     {[...added, ...shared].map((f, n) => (
@@ -82,6 +82,7 @@ export default function Programs() {
                   >
                     {pkg.cta}
                   </Button>
+                  <DemoButton course={pkg.name} variant="outline" className="mt-3 w-full border-transparent bg-transparent" />
                 </div>
               </article>
             </Tilt>

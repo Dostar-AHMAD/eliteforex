@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Button, Container, EASE, whatsappUrl } from "@/components/site/ui";
+import { Button, Container, DemoButton, EASE, whatsappUrl } from "@/components/site/ui";
 import { ScrollProgress } from "@/components/site/motion";
 import { cn } from "@/lib/utils";
 
@@ -81,7 +81,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button href={joinUrl} className="hidden min-h-11 px-5 py-2 sm:inline-flex">Join now</Button>
+          <DemoButton className="hidden min-h-11 px-5 py-2 sm:inline-flex">Book a demo</DemoButton>
           <button
             type="button"
             onClick={() => setMenuOpen(!menuOpen)}
@@ -128,7 +128,8 @@ export default function Navbar() {
                 </Link>
               </motion.div>
             ))}
-            <Button href={joinUrl} icon="whatsapp" className="mt-8 w-full">Join on WhatsApp</Button>
+            <div className="mt-8" onClick={() => setMenuOpen(false)}><DemoButton className="w-full" /></div>
+            <Button href={joinUrl} variant="outline" icon="whatsapp" className="mt-3 w-full">Join on WhatsApp</Button>
           </motion.nav>
         )}
       </AnimatePresence>

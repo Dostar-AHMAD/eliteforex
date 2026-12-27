@@ -8,7 +8,7 @@ const groups = [
     names: ["Real Analysis", "Fundamental Analysis", "Complete Price Action", "Supply & Demand", "Smart Money Concept", "Structure Based Trading"],
   },
   { title: "Putting it into practice", names: ["Trading Psychology", "Proven Strategies", "Real Account Trading"] },
-  { title: "Learning your way", names: ["Flexible Timings", "One to One Session", "Money Back Guarantee"] },
+  { title: "Learning your way", names: ["Flexible Timings", "One to One Session", "Demo Class First"] },
 ];
 
 const audience = [

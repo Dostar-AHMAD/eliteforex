@@ -8,7 +8,7 @@ import LessonChart from "@/components/site/LessonChart";
 import Programs from "@/components/site/Programs";
 import ReviewMarquee from "@/components/site/ReviewMarquee";
 import {
-  Accent, Accordion, Button, ClosingCta, Container, CountUp, EASE, MaskedHeadline, Portrait, Reveal, SectionHeading, Tag, usePageTitle, whatsappUrl,
+  Accent, Accordion, Button, ClosingCta, Container, CountUp, DemoButton, EASE, MaskedHeadline, Portrait, Reveal, SectionHeading, Tag, usePageTitle, whatsappUrl,
 } from "@/components/site/ui";
 
 const rise = (delay: number) => ({
@@ -66,7 +66,7 @@ export default function Home() {
   return (
     <>
       <section className="relative isolate flex flex-col overflow-hidden bg-deep">
-        <Container className="flex flex-col justify-center pb-14 pt-4 lg:min-h-[min(calc(100svh-72px),860px)] lg:py-14">
+        <Container className="flex flex-col justify-center pt-14 sm:pt-20 lg:min-h-[min(calc(100svh-72px),860px)] lg:py-14">
           <div className="lg:max-w-[36rem]">
             <motion.div {...rise(0)} className="mb-6 flex flex-wrap gap-2">
               <Tag>In Lahore and online</Tag>
@@ -80,8 +80,8 @@ export default function Home() {
               Learn forex the right way with {brand.owner}: structured lessons, real account practice and personal mentorship.
             </motion.p>
             <motion.div {...rise(0.45)} className="mt-8 flex flex-wrap gap-3">
-              <Button href="/courses" icon="arrow">Explore courses</Button>
-              <Button href={whatsappUrl("Hi, I'd like to join Elite Forex Institution")} variant="outline" icon="whatsapp">Chat on WhatsApp</Button>
+              <DemoButton />
+              <Button href="/courses" variant="outline" icon="arrow">Explore courses</Button>
             </motion.div>
             <motion.dl {...rise(0.55)} className="mt-10 grid grid-cols-3 gap-5 border-t border-line pt-7">
               {highlights.slice(0, 3).map((h) => (
@@ -93,7 +93,7 @@ export default function Home() {
             </motion.dl>
           </div>
         </Container>
-        <HeroScene className="relative -z-20 order-first h-[22rem] sm:h-[29rem] lg:absolute lg:inset-0 lg:h-auto" />
+        <HeroScene className="relative -z-20 h-[24rem] sm:h-[30rem] lg:absolute lg:inset-0 lg:h-auto" />
         <div className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[62%] bg-gradient-to-r from-deep from-35% via-deep/80 via-65% to-transparent lg:block" />
       </section>
 
@@ -140,7 +140,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <Reveal className="max-sm:-mx-5 max-lg:order-first sm:mx-auto sm:w-full sm:max-w-[30rem] lg:max-w-none">
+            <Reveal className="-mx-5 max-lg:order-first sm:-mx-8 lg:mx-0">
               <HomeVideo />
             </Reveal>
           </div>
@@ -155,8 +155,8 @@ export default function Home() {
       </section>
 
       <section className="glow-top bg-deep py-20 sm:py-24">
-        <Container className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
-          <Reveal>
+        <Container className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-x-20">
+          <Reveal className="lg:self-end">
             <Tag>Meet your mentor</Tag>
             <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-5xl">Learn from <Accent>{brand.owner}</Accent></h2>
             <p className="mt-6 max-w-[56ch] text-lg leading-relaxed text-soft">
@@ -164,18 +164,20 @@ export default function Home() {
               teaches the same way: how to plan a trade, control the risk and stay disciplined when it goes against you.
             </p>
             <p className="mt-4 max-w-[56ch] text-lg leading-relaxed text-soft">You get direct access to him for answers and feedback while you learn.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={whatsappUrl("Hi, I'd like to book a consultation")} icon="whatsapp">Book a consultation</Button>
-              <Button href="/about" variant="outline" icon="arrow">About us</Button>
-            </div>
           </Reveal>
-          <Tilt className="glow-panel relative mx-auto w-full max-w-md rounded-2xl bg-surface p-2">
-            <Portrait />
-            <div className="absolute inset-x-5 bottom-5 rounded-xl border border-line bg-page/90 px-5 py-3">
-              <p className="display font-semibold">{brand.owner}</p>
-              <p className="text-soft">{brand.title}</p>
-            </div>
-          </Tilt>
+          <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <Tilt className="glow-panel relative mx-auto w-full max-w-md rounded-2xl bg-surface p-2">
+              <Portrait />
+              <div className="absolute inset-x-5 bottom-5 rounded-xl border border-line bg-page/90 px-5 py-3">
+                <p className="display font-semibold">{brand.owner}</p>
+                <p className="text-soft">{brand.title}</p>
+              </div>
+            </Tilt>
+          </div>
+          <Reveal className="flex gap-2 sm:justify-center sm:gap-3 lg:justify-start lg:self-start">
+            <Button href={whatsappUrl("Hi, I'd like to book a consultation")} icon="whatsapp" className="flex-1 gap-2 whitespace-nowrap px-3 text-sm sm:flex-none sm:px-6 sm:text-base">Book a consultation</Button>
+            <Button href="/about" variant="outline" icon="arrow" className="gap-2 whitespace-nowrap px-3 text-sm sm:px-6 sm:text-base">About us</Button>
+          </Reveal>
         </Container>
       </section>
 

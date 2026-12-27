@@ -26,14 +26,18 @@ export const brand = {
   whatsapp: "+923344446154",
   location: "Askari Corporate Tower, Liberty Roundabout, Main Boulevard, Gulberg III, Lahore",
   mapUrl: "https://maps.app.goo.gl/YHYXx7edLhnTd4jT9",
+  directionsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=Askari%20Corporate%20Tower%2C%20Liberty%20Roundabout%20Main%20Boulevard%2C%20Block%20D1%20Gulberg%20III%2C%20Lahore%2054660",
   homeVideo: {
+    // A video file in the public folder, such as "/home-video.mp4". It then plays on the page without TikTok.
+    file: "",
     id: "7711353530518342930",
     title: "What is forex trading?",
     url: "https://www.tiktok.com/@eliteforexinstitute/video/7711353530518342930",
   },
   youtube: "https://youtube.com/@eliteforexinstitute-d5v?si=V1mLHR7LILYHhAMj",
   instagram: "https://www.instagram.com/eliteforexinstitute?igsh=bWQwMzNpZXNqbGE1",
-  linkedin: "https://www.linkedin.com/in/elite-forex-institute-25854b3ba",
+  linkedin: "https://www.linkedin.com/company/elite-forex-institute/",
   disclaimer:
     "Elite Forex Institution provides educational services only and does not offer financial, investment, or trading advice. Forex trading involves substantial risk, and past performance is not indicative of future results. We do not guarantee profits. Users are fully responsible for their trading decisions.",
 };
@@ -50,12 +54,12 @@ export const services = [
   { icon: MonitorPlay, title: "Real Account Trading", description: "Watch live trades executed on real accounts for authentic learning." },
   { icon: Clock, title: "Flexible Timings", description: "Multiple session times available to fit your daily schedule." },
   { icon: UserRound, title: "One to One Session", description: "Personalized coaching sessions tailored to your individual needs." },
-  { icon: BadgeCheck, title: "Money Back Guarantee", description: "We stand by our quality — full refund if conditions are not met." },
+  { icon: BadgeCheck, title: "Demo Class First", description: "Attend a demo class before regular classes start. If it is not right for you, ask for a refund before they begin." },
 ];
 
 export const packages = [
   {
-    name: "Basic Group Session",
+    name: "Group Session",
     originalPrice: "40,000",
     salePrice: "30,000",
     currency: "PKR",
@@ -113,7 +117,6 @@ export const packages = [
       "Trading Psychology",
       "Trading Group Membership",
       "One-to-One Session",
-      "Money Back Guarantee",
       "Direct CEO Support",
     ],
     cta: "Book Consultation",
@@ -143,7 +146,7 @@ export const testimonials = [
     avatar: "UM",
     rating: 5,
     text: "The Smart Money Concept and Supply & Demand modules were eye-opening. I finally understand why price moves the way it does. The support from the team is outstanding.",
-    course: "Basic Group Session",
+    course: "Group Session",
   },
   {
     name: "Fatima Zahra",
@@ -182,7 +185,7 @@ export const faqs = [
   },
   {
     question: "Do I need prior trading experience?",
-    answer: "No prior experience is required. Our Basic Group Session starts from absolute fundamentals, covering everything you need to get started from scratch.",
+    answer: "No prior experience is required. Our Group Session starts from absolute fundamentals, covering everything you need to get started from scratch.",
   },
   {
     question: "What services do you offer?",
@@ -218,7 +221,7 @@ export const faqs = [
   },
   {
     question: "Do you provide training or mentorship?",
-    answer: "Yes! Both group training and personalized one-to-one mentorship are available. Our mentor Muhammad Asad has over two years of hands-on forex market experience.",
+    answer: "Yes! Both group training and personalized one-to-one mentorship are available. Our mentor Muhammad Asad has over three years of hands-on forex market experience.",
   },
   {
     question: "Can I trade part-time?",
@@ -226,7 +229,7 @@ export const faqs = [
   },
   {
     question: "What makes Elite Forex Institution different?",
-    answer: "We combine structured education with real account live trading, personalized mentorship, smart money concepts, and genuine after-course support. Our money-back guarantee reflects confidence in our program quality.",
+    answer: "We combine structured education with real account live trading, personalized mentorship, smart money concepts, and genuine after-course support. You can also attend a demo class before your regular classes begin.",
   },
   {
     question: "How can I get started?",
@@ -237,13 +240,17 @@ export const faqs = [
     answer: "Yes. We aim to respond to all inquiries within 24 hours. You can reach us via WhatsApp, email, or through our social media channels.",
   },
   {
+    question: "Can I get a refund?",
+    answer: "Yes, after your demo class and before your regular classes start. Once regular classes have started, fees are non-refundable, both during the course and after it ends. The full policy is in our Terms & conditions.",
+  },
+  {
     question: "Do you guarantee profits?",
     answer: "No. We do not guarantee profits. Forex trading involves risk, and results vary by individual. We provide the best education and tools, but trading outcomes depend on your application, discipline, and market conditions.",
   },
 ];
 
 export const highlights = [
-  { number: "2+", label: "Years Experience" },
+  { number: "3+", label: "Years Experience" },
   { number: "500+", label: "Students Trained" },
   { number: "12+", label: "Course Modules" },
   { number: "100%", label: "Practical Learning" },

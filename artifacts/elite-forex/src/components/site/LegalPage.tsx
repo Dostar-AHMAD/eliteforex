@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Container, Reveal, usePageTitle } from "./ui";
 
-export default function LegalPage({ title, notice, sections }: { title: string; notice?: string; sections: { title: string; body: ReactNode }[] }) {
+export default function LegalPage({ title, notice, sections }: { title: string; notice?: string; sections: { title: string; body: ReactNode; points?: string[] }[] }) {
   usePageTitle(title);
   return (
     <section className="bg-surface py-16 sm:py-24">
@@ -14,6 +14,11 @@ export default function LegalPage({ title, notice, sections }: { title: string; 
               <div key={s.title}>
                 <h2 className="text-2xl font-bold">{s.title}</h2>
                 <p className="mt-3 max-w-[68ch] text-lg leading-relaxed text-soft">{s.body}</p>
+                {s.points && (
+                  <ul className="mt-3 max-w-[68ch] list-disc space-y-2 pl-6 text-lg leading-relaxed text-soft marker:text-accent-ink">
+                    {s.points.map((point) => <li key={point}>{point}</li>)}
+                  </ul>
+                )}
               </div>
             ))}
           </div>

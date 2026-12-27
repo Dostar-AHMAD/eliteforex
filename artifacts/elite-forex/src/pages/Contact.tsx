@@ -42,7 +42,7 @@ export default function Contact() {
       />
       <section className="py-20 sm:py-28">
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
-          <Reveal>
+          <Reveal className="min-w-0">
             <h2 className="text-3xl font-bold sm:text-4xl">Reach us directly</h2>
             <ul className="mt-8 border-t border-line">
               {channels.map((c) => (
@@ -55,14 +55,15 @@ export default function Contact() {
                     <span className="mt-0.5 text-accent-ink" aria-hidden="true">{c.icon}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-soft">{c.label}</span>
-                      <span className="block break-words text-lg font-semibold">{c.value}</span>
+                      <span className="block text-base [overflow-wrap:anywhere] sm:text-lg font-semibold">{c.value}</span>
                     </span>
                     <ArrowUpRight className="mt-1 size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
                   </a>
                 </li>
               ))}
             </ul>
-            <ul className="mt-8 flex flex-wrap gap-2">
+            <Button href={brand.directionsUrl} icon="directions" className="mt-6 w-full sm:w-auto">Get directions to our office</Button>
+            <ul className="mt-6 flex flex-wrap gap-2">
               {social.map(({ label, href, Icon }) => (
                 <li key={label}>
                   <Button href={href} variant="outline" className="min-h-11 px-4 py-2"><Icon className="size-5" aria-hidden="true" />{label}</Button>
@@ -71,7 +72,7 @@ export default function Contact() {
             </ul>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="min-w-0">
             <div className="rounded-2xl border border-line bg-surface p-6 sm:p-9">
               {sentUrl ? (
                 <motion.div role="status" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
