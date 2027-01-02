@@ -12,7 +12,6 @@ export default function Testimonials() {
   return (
     <>
       <PageHero
-        pageTitle="Testimonials"
         lines={["In our students'", "own words"]}
         intro="What it is like to learn here, from people who have taken our programs. Individual results vary."
       />

@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
-import { Container, Reveal, usePageTitle } from "./ui";
+import { Container, Reveal } from "./ui";
 
 export default function LegalPage({ title, notice, sections }: { title: string; notice?: string; sections: { title: string; body: ReactNode; points?: string[] }[] }) {
-  usePageTitle(title);
   return (
     <section className="bg-surface py-16 sm:py-24">
       <Container className="max-w-[860px]">

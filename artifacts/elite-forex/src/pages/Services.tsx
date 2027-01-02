@@ -24,8 +24,7 @@ export default function Services() {
   return (
     <>
       <PageHero
-        pageTitle="Services"
-        lines={["What you will learn,", "and how"]}
+        lines={["Forex training and", "mentorship in Lahore"]}
         intro="Forex education and mentorship that takes you from the first chart to trading with a plan."
       />
 

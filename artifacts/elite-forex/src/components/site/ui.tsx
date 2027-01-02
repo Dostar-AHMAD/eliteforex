@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "framer-motion";
+import { animate, motion, useInView, useReducedMotion } from "framer-motion";
 import { Link } from "wouter";
 import { ArrowRight, CalendarCheck, Navigation, Plus } from "lucide-react";
 import { brand } from "@/data/content";
@@ -220,22 +220,18 @@ export function Accordion({ items }: { items: { question: string; answer: string
                 />
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={`${id}-panel`}
-                  role="region"
-                  aria-labelledby={`${id}-button`}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.35, ease: EASE }}
-                  className="overflow-hidden"
-                >
-                  <p className="max-w-[65ch] px-5 pb-5 leading-relaxed text-soft">{item.answer}</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Closed answers stay on the page so search engines can read them. */}
+            <motion.div
+              id={`${id}-panel`}
+              role="region"
+              aria-labelledby={`${id}-button`}
+              initial={false}
+              animate={isOpen ? { height: "auto", opacity: 1, visibility: "visible" } : { height: 0, opacity: 0, transitionEnd: { visibility: "hidden" } }}
+              transition={{ duration: 0.35, ease: EASE, visibility: { duration: 0 } }}
+              className="overflow-hidden"
+            >
+              <p className="max-w-[65ch] px-5 pb-5 leading-relaxed text-soft">{item.answer}</p>
+            </motion.div>
           </div>
         );
       })}
@@ -243,15 +239,8 @@ export function Accordion({ items }: { items: { question: string; answer: string
   );
 }
 
-export function usePageTitle(title?: string) {
-  useEffect(() => {
-    document.title = title ? `${title} | ${brand.name}` : brand.name;
-  }, [title]);
-}
-
 /** Navy header for inner pages, with a price line that draws itself across the band. */
-export function PageHero({ pageTitle, lines, intro }: { pageTitle: string; lines: string[]; intro: string }) {
-  usePageTitle(pageTitle);
+export function PageHero({ lines, intro }: { lines: string[]; intro: string }) {
   const path = "M0 190 L110 150 L190 172 L330 96 L420 134 L560 70 L650 112 L800 38 L880 74 L1000 8";
   return (
     <section className="relative overflow-hidden glow-top bg-deep text-ink">
@@ -298,7 +287,7 @@ export function PageHero({ pageTitle, lines, intro }: { pageTitle: string; lines
 export function ClosingCta({
   title = "Ready to start learning?",
   text = "Send us a message on WhatsApp. We will answer your questions and help you choose the right program.",
-  message = "Hi, I'd like to enroll in Elite Forex Institution",
+  message = "Hi, I'd like to enroll in Elite Forex Institute",
   secondary = { label: "View courses", href: "/courses" },
 }: {
   title?: string;

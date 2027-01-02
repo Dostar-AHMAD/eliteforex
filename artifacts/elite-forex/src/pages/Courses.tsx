@@ -14,8 +14,7 @@ export default function Courses() {
   return (
     <>
       <PageHero
-        pageTitle="Courses"
-        lines={["Three programs,", "one curriculum"]}
+        lines={["Forex courses in Lahore:", "fees and timings"]}
         intro="Every program teaches the same core skills and includes real account trading. What changes is the schedule and how much time you get with your mentor."
       />
 
@@ -46,7 +45,7 @@ export default function Courses() {
       <ClosingCta
         title="Not sure which one to pick?"
         text="Tell us your experience and your schedule, and we will suggest a program. We reply within 24 hours."
-        message="Hi, I have questions about the courses at Elite Forex Institution"
+        message="Hi, I have questions about the courses at Elite Forex Institute"
         secondary={{ label: "Contact form", href: "/contact" }}
       />
     </>

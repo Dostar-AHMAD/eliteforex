@@ -5,7 +5,7 @@ import { brand } from "@/data/content";
 import { Button, Container, EASE, PageHero, Reveal, WhatsAppIcon, whatsappUrl } from "@/components/site/ui";
 
 const channels = [
-  { label: "WhatsApp (fastest)", value: brand.phone, href: whatsappUrl("Hi, I'm interested in Elite Forex Institution"), icon: <WhatsAppIcon className="size-6" /> },
+  { label: "WhatsApp (fastest)", value: brand.phone, href: whatsappUrl("Hi, I'm interested in Elite Forex Institute"), icon: <WhatsAppIcon className="size-6" /> },
   { label: "Email", value: brand.email, href: `mailto:${brand.email}`, icon: <Mail className="size-6" /> },
   { label: "Visit us", value: brand.location, href: brand.mapUrl, icon: <MapPin className="size-6" /> },
 ];
@@ -26,7 +26,7 @@ export default function Contact() {
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const url = whatsappUrl(
-      `Hello Elite Forex Institution!\n\n*Name:* ${form.name}\n*Phone:* ${form.phone}\n*Email:* ${form.email || "Not provided"}\n\n*Message:*\n${form.message}`,
+      `Hello Elite Forex Institute!\n\n*Name:* ${form.name}\n*Phone:* ${form.phone}\n*Email:* ${form.email || "Not provided"}\n\n*Message:*\n${form.message}`,
     );
     // Opened straight from the click so browsers do not treat it as a pop-up.
     window.open(url, "_blank", "noopener,noreferrer");
@@ -36,8 +36,7 @@ export default function Contact() {
   return (
     <>
       <PageHero
-        pageTitle="Contact"
-        lines={["Talk to us"]}
+        lines={["Visit our forex institute", "in Gulberg, Lahore"]}
         intro="Ask about a course, a schedule or a visit to our Lahore office. We reply within 24 hours."
       />
       <section className="py-20 sm:py-28">

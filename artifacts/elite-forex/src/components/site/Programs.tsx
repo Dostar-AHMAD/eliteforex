@@ -75,7 +75,7 @@ export default function Programs() {
                     ))}
                   </ul>
                   <Button
-                    href={whatsappUrl(`Hi, I'm interested in the ${pkg.name} at Elite Forex Institution`)}
+                    href={whatsappUrl(`Hi, I'm interested in the ${pkg.name} at Elite Forex Institute`)}
                     variant={pkg.featured ? "solid" : "outline"}
                     icon="whatsapp"
                     className="mt-auto w-full"

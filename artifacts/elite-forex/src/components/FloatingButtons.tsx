@@ -12,7 +12,7 @@ const links = [
   },
   {
     label: "Chat on WhatsApp",
-    href: whatsappUrl("Hi, I'm interested in Elite Forex Institution courses."),
+    href: whatsappUrl("Hi, I'm interested in Elite Forex Institute courses."),
     icon: <WhatsAppIcon className="size-7" />,
     color: "bg-[#128c4a] text-ink",
   },

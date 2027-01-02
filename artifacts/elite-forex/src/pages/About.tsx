@@ -21,9 +21,8 @@ export default function About() {
   return (
     <>
       <PageHero
-        pageTitle="About"
-        lines={["Built by a trader,", "for traders"]}
-        intro="Elite Forex Institution exists to make serious forex education accessible to aspiring traders across Pakistan."
+        lines={["Forex education in Lahore,", "built by a trader"]}
+        intro="Elite Forex Institute exists to make serious forex education accessible to aspiring traders across Pakistan."
       />
 
       <section className="py-20 sm:py-28">

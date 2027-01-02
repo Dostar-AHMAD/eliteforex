@@ -17,14 +17,14 @@ import {
 } from "lucide-react";
 
 export const brand = {
-  name: "Elite Forex Institution",
+  name: "Elite Forex Institute",
   tagline: "Master the markets with precision",
   owner: "Muhammad Asad",
   title: "Trading Mentor & Market Analyst",
   email: "eliteforexinstitution@gmail.com",
   phone: "+92-334-4446154",
   whatsapp: "+923344446154",
-  location: "Askari Corporate Tower, Liberty Roundabout, Main Boulevard, Gulberg III, Lahore",
+  location: "8th Floor, Askari Corporate Tower, Liberty Roundabout, Main Boulevard, Gulberg III, Lahore",
   mapUrl: "https://maps.app.goo.gl/YHYXx7edLhnTd4jT9",
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Askari%20Corporate%20Tower%2C%20Liberty%20Roundabout%20Main%20Boulevard%2C%20Block%20D1%20Gulberg%20III%2C%20Lahore%2054660",
@@ -39,7 +39,7 @@ export const brand = {
   instagram: "https://www.instagram.com/eliteforexinstitute?igsh=bWQwMzNpZXNqbGE1",
   linkedin: "https://www.linkedin.com/company/elite-forex-institute/",
   disclaimer:
-    "Elite Forex Institution provides educational services only and does not offer financial, investment, or trading advice. Forex trading involves substantial risk, and past performance is not indicative of future results. We do not guarantee profits. Users are fully responsible for their trading decisions.",
+    "Elite Forex Institute provides educational services only and does not offer financial, investment, or trading advice. Forex trading involves substantial risk, and past performance is not indicative of future results. We do not guarantee profits. Users are fully responsible for their trading decisions.",
 };
 
 export const services = [
@@ -176,11 +176,11 @@ export const testimonials = [
 
 export const faqs = [
   {
-    question: "What is Elite Forex Institution?",
-    answer: "Elite Forex Institution is a premium forex education and trading mentorship platform based in Lahore, Pakistan. We provide structured courses, live market analysis, and one-on-one coaching to help individuals master forex trading.",
+    question: "What is Elite Forex Institute?",
+    answer: "Elite Forex Institute is a premium forex education and trading mentorship platform based in Lahore, Pakistan. We provide structured courses, live market analysis, and one-on-one coaching to help individuals master forex trading.",
   },
   {
-    question: "Who can join Elite Forex Institution?",
+    question: "Who can join Elite Forex Institute?",
     answer: "Anyone with a passion for learning financial markets can join — whether you are a complete beginner or have some trading experience. Our courses are designed for all levels.",
   },
   {
@@ -217,7 +217,7 @@ export const faqs = [
   },
   {
     question: "How do withdrawals work?",
-    answer: "Withdrawals are part of your personal brokerage or prop firm account — Elite Forex Institution does not handle or manage any client funds. We educate you on how the process works.",
+    answer: "Withdrawals are part of your personal brokerage or prop firm account — Elite Forex Institute does not handle or manage any client funds. We educate you on how the process works.",
   },
   {
     question: "Do you provide training or mentorship?",
@@ -228,7 +228,7 @@ export const faqs = [
     answer: "Absolutely. Many of our students trade part-time alongside their jobs or studies. We offer flexible session timings specifically to accommodate different schedules.",
   },
   {
-    question: "What makes Elite Forex Institution different?",
+    question: "What makes Elite Forex Institute different?",
     answer: "We combine structured education with real account live trading, personalized mentorship, smart money concepts, and genuine after-course support. You can also attend a demo class before your regular classes begin.",
   },
   {

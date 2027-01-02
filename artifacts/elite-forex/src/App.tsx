@@ -19,12 +19,14 @@ import Disclaimer from "@/pages/Disclaimer";
 import Terms from "@/pages/Terms";
 import Privacy from "@/pages/Privacy";
 import NotFound from "@/pages/not-found";
+import { usePageMeta } from "@/hooks/use-page-meta";
 
 const queryClient = new QueryClient();
 
 function Router() {
   const [location] = useLocation();
   usePointerSpotlight();
+  usePageMeta(location);
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
       <Navbar />
@@ -55,11 +57,12 @@ function Router() {
   );
 }
 
-function App() {
+/** `ssrPath` is only set while the build saves each page as HTML. */
+function App({ ssrPath }: { ssrPath?: string }) {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")} ssrPath={ssrPath}>
           <MotionConfig reducedMotion="user">
             <DemoProvider>
               <Router />

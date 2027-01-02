@@ -16,7 +16,7 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-const joinUrl = whatsappUrl("Hi, I'd like to join Elite Forex Institution");
+const joinUrl = whatsappUrl("Hi, I'd like to join Elite Forex Institute");
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -50,7 +50,7 @@ export default function Navbar() {
           <span className="display font-bold leading-[1.1]">
             Elite Forex
             <br />
-            Institution
+            Institute
           </span>
         </Link>
 

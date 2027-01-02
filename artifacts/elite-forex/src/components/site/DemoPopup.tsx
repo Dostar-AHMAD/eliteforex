@@ -27,7 +27,7 @@ export default function DemoProvider({ children }: { children: ReactNode }) {
     e.preventDefault();
     const url = whatsappUrl(
       [
-        "Hello Elite Forex Institution! I'd like to book a demo class.",
+        "Hello Elite Forex Institute! I'd like to book a demo class.",
         "",
         `*Name:* ${form.name.trim()}`,
         `*Contact:* ${form.phone.trim()}`,

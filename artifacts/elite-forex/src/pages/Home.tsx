@@ -8,7 +8,7 @@ import LessonChart from "@/components/site/LessonChart";
 import Programs from "@/components/site/Programs";
 import ReviewMarquee from "@/components/site/ReviewMarquee";
 import {
-  Accent, Accordion, Button, ClosingCta, Container, CountUp, DemoButton, EASE, MaskedHeadline, Portrait, Reveal, SectionHeading, Tag, usePageTitle, whatsappUrl,
+  Accent, Accordion, Button, ClosingCta, Container, CountUp, DemoButton, EASE, MaskedHeadline, Portrait, Reveal, SectionHeading, Tag, whatsappUrl,
 } from "@/components/site/ui";
 
 const rise = (delay: number) => ({
@@ -62,7 +62,6 @@ function PlanCard({ title, items, good }: { title: string; items: string[]; good
 }
 
 export default function Home() {
-  usePageTitle();
   return (
     <>
       <section className="relative isolate flex flex-col overflow-hidden bg-deep">
@@ -73,7 +72,7 @@ export default function Home() {
               <Tag>Group and one-to-one</Tag>
             </motion.div>
             <MaskedHeadline
-              lines={["Master the", <RotatingWords key="words" words={["Forex Markets", "Gold Market", "Currency Pairs"]} />, "with Precision"]}
+              lines={["Learn", <RotatingWords key="words" words={["Forex Trading", "Gold Trading", "Price Action"]} />, "in Lahore"]}
               className="text-[clamp(2.6rem,5vw,4.4rem)] font-bold leading-[1.12]"
             />
             <motion.p {...rise(0.35)} className="mt-6 max-w-[46ch] text-lg leading-relaxed text-soft">

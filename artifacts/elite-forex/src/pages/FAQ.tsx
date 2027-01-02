@@ -13,8 +13,7 @@ export default function FAQ() {
   return (
     <>
       <PageHero
-        pageTitle="FAQ"
-        lines={["Questions,", "answered plainly"]}
+        lines={["Forex course questions,", "answered plainly"]}
         intro="How the courses work, what you need to begin, and the risks you should understand first."
       />
       <section className="bg-surface py-16 sm:py-24">
@@ -44,7 +43,7 @@ export default function FAQ() {
       <ClosingCta
         title="Still have a question?"
         text="Ask us directly. We reply within 24 hours."
-        message="Hi, I have a question about Elite Forex Institution"
+        message="Hi, I have a question about Elite Forex Institute"
         secondary={{ label: "Contact form", href: "/contact" }}
       />
     </>
